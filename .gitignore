@@ -1,0 +1,21 @@
+# Entorno virtual de Python
+.venv/
+venv/
+
+# Archivos generados por Python
+__pycache__/
+*.pyc
+
+# Variables de entorno
+.env
+
+# Credenciales privadas de Firebase
+backend/credentials/
+firebase-service-account.json
+
+docs/
+
+# Registros locales de Firebase Emulator Suite
+firebase-debug*.log
+firestore-debug.log
+ui-debug.log

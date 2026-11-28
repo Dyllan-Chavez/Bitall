@@ -7,7 +7,7 @@
      · @media (min-width: 601px) ... tablet     (601 – 1024 px)
      · @media (min-width: 1025px) .. escritorio (1025 px en adelante)
 
-   La navegación entre pantallas sigue funcionando sin JS con :target.
+   La navegación activa el panel de la ruta después de validar el acceso.
    ===================================================================== */
 
 
@@ -70,13 +70,11 @@ img { display: block; max-width: 100%; }
 
 
 /* =====================================================================
-   3. PANELES (navegación con :target) Y SHELL DE LA APP
+   3. PANELES (navegación con .is-current) Y SHELL DE LA APP
    ===================================================================== */
 .panel { display: none; }
-.panel:target { display: flex; }
+.panel.is-current { display: flex; }
 
-/* Sin hash (o hash inválido) → landing */
-body:not(:has(.panel:target)) #landing { display: flex; }
 
 /* Pantallas públicas: landing, login, registro, roles */
 .panel.public {
@@ -100,7 +98,7 @@ body:not(:has(.panel:target)) #landing { display: flex; }
     "nav";
 }
 /* El shell solo aparece si hay una vista de la app activa */
-body:has(.view:target) .app { display: grid; }
+body:has(.view.is-current) .app { display: grid; }
 
 .topbar  { grid-area: top; }
 .sidebar { grid-area: nav; }
@@ -134,41 +132,6 @@ body:has(.view:target) .app { display: grid; }
 }
 @media (min-width: 1025px) {
   .view { padding: 28px 32px; }
-}
-
-
-/* =====================================================================
-   4. OVERLAYS SIN JS (radios / checkboxes)
-   ===================================================================== */
-.tog {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-  width: 0;
-  height: 0;
-}
-.overlay {
-  display: none;
-  position: fixed;
-  z-index: 50;
-}
-#chat-helena:checked ~ .overlay-chat-helena,
-#chat-marco:checked ~ .overlay-chat-marco,
-#chat-rosa:checked ~ .overlay-chat-rosa,
-#chat-catedral:checked ~ .overlay-chat-catedral,
-#chat-luz:checked ~ .overlay-chat-luz { display: flex; }
-
-#tog-pedido-helena:checked ~ .overlay-pedido-helena,
-#tog-pedido-marco:checked ~ .overlay-pedido-marco,
-#tog-pedido-rosa:checked ~ .overlay-pedido-rosa,
-#tog-pedido-catedral:checked ~ .overlay-pedido-catedral,
-#tog-pedido-luz:checked ~ .overlay-pedido-luz {
-  display: flex;
-  animation: toastLife 3s ease forwards;
-}
-@keyframes toastLife {
-  0%, 75% { opacity: 1; visibility: visible; }
-  100%    { opacity: 0; visibility: hidden; }
 }
 
 
@@ -238,14 +201,26 @@ body:has(.view:target) .app { display: grid; }
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
 }
+<<<<<<< Updated upstream
 .i-home {
   mask-image: url("assets/icons/icon-home.svg");
   -webkit-mask-image: url("assets/icons/icon-home.svg");
+=======
+/* Fondo oscuro: blanco/crema. */
+.topbar .icon,
+.sidebar .icon,
+.chat-btn .icon,
+.close-x .icon,
+.overlay-chat .icon,
+.send .icon {
+  filter: brightness(0) invert(1);
+>>>>>>> Stashed changes
 }
 .i-grid {
   mask-image: url("assets/icons/icon-grid.svg");
   -webkit-mask-image: url("assets/icons/icon-grid.svg");
 }
+<<<<<<< Updated upstream
 .i-heart {
   mask-image: url("assets/icons/icon-heart.svg");
   -webkit-mask-image: url("assets/icons/icon-heart.svg");
@@ -285,6 +260,22 @@ body:has(.view:target) .app { display: grid; }
 .i-star {
   mask-image: url("assets/icons/icon-star.svg");
   -webkit-mask-image: url("assets/icons/icon-star.svg");
+=======
+body:has(#inicio.is-current)    .nb[href="#inicio"] .icon,
+body:has(.view-cat.is-current)  .nb[href="#categorias"] .icon,
+body:has(#favoritos.is-current) .nb[href="#favoritos"] .icon,
+body:has(#pedidos.is-current)   .nb[href="#pedidos"] .icon,
+body:has(#mensajes.is-current) .nb[href="#mensajes"] .icon,
+body:has(#config.is-current)    .nb[href="#config"] .icon {
+  filter: brightness(0) invert(1);
+}
+/* En móvil, categorías y usuarios resaltan respectivamente Inicio y Config. */
+@media (max-width: 600px) {
+  body:has(.view-cat.is-current) .nb[href="#inicio"] .icon,
+  body:has(#usuarios.is-current) .nb[href="#config"] .icon {
+    filter: brightness(0) invert(1);
+  }
+>>>>>>> Stashed changes
 }
 /* =====================================================================
    6. PANTALLA: LANDING
@@ -533,7 +524,7 @@ body:has(.view:target) .app { display: grid; }
 }
 /* En el detalle de producto (móvil) la imagen ocupa todo el ancho arriba */
 @media (max-width: 600px) {
-  .app:has(.detail:target) .topbar { display: none; }
+  .app:has(.detail.is-current) .topbar { display: none; }
 }
 @media (min-width: 601px) {
   .topbar { display: none; }
@@ -572,12 +563,12 @@ body:has(.view:target) .app { display: grid; }
 .nb:hover { filter: brightness(1.05); }
 
 /* Estado activo según el panel visible (CSS puro con :has) */
-body:has(#inicio:target)    .nb[href="#inicio"],
-body:has(.view-cat:target)  .nb[href="#categorias"],
-body:has(#favoritos:target) .nb[href="#favoritos"],
-body:has(#pedidos:target)   .nb[href="#pedidos"],
-body:has(#usuarios:target)  .nb[href="#usuarios"],
-body:has(#config:target)    .nb[href="#config"] {
+body:has(#inicio.is-current)    .nb[href="#inicio"],
+body:has(.view-cat.is-current)  .nb[href="#categorias"],
+body:has(#favoritos.is-current) .nb[href="#favoritos"],
+body:has(#pedidos.is-current)   .nb[href="#pedidos"],
+body:has(#mensajes.is-current) .nb[href="#mensajes"],
+body:has(#config.is-current)    .nb[href="#config"] {
   --nb-bg: var(--nb-bg-on);
   --nb-color: var(--white);
   font-weight: 800;
@@ -586,8 +577,8 @@ body:has(#config:target)    .nb[href="#config"] {
 /* Móvil: solo 4 pestañas; categorías → Inicio, usuarios → Config */
 @media (max-width: 600px) {
   .nb-extra { display: none; }
-  body:has(.view-cat:target) .nb[href="#inicio"],
-  body:has(#usuarios:target) .nb[href="#config"] {
+  body:has(.view-cat.is-current) .nb[href="#inicio"],
+  body:has(#usuarios.is-current) .nb[href="#config"] {
     --nb-color: var(--white);
     font-weight: 800;
   }
@@ -649,24 +640,6 @@ body:has(#config:target)    .nb[href="#config"] {
   gap: 12px;
   min-height: 0;
 }
-
-.search {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 48px;
-  padding: 0 16px;
-  border-radius: var(--radius-pill);
-  background: #f3eee9;
-}
-.search input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-}
-.search:focus-within { outline: 3px solid var(--orange-bright); outline-offset: 2px; }
 
 /* Chips de categoría: fila con scroll horizontal en móvil */
 .chips {
@@ -799,24 +772,10 @@ body:has(#config:target)    .nb[href="#config"] {
   color: var(--white);
   cursor: pointer;
 }
-.chat-btn.has-dot::after {
-  content: "";
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  width: 12px;
-  height: 12px;
-  border: 2px solid var(--white);
-  border-radius: 50%;
-  background: #c62f1e;
-}
-
 /* Tablet: mapa grande con chips encima, lista en 2 columnas debajo */
 @media (min-width: 601px) {
   .home-grid { gap: 24px; }
   .map-col { grid-template-rows: auto minmax(0, 1fr); gap: 16px; }
-
-  .search { gap: 12px; height: 56px; padding: 0 20px; border: 2px solid #ddd; background: #f4f0ec; }
 
   /* chips y mapa comparten la misma celda del grid (los chips flotan sobre el mapa) */
   .chips {
@@ -877,6 +836,7 @@ body:has(#config:target)    .nb[href="#config"] {
 /* =====================================================================
    11. VISTAS: CATEGORÍAS
    ===================================================================== */
+<<<<<<< Updated upstream
 .banner {
   position: relative;
   display: flex;
@@ -943,6 +903,63 @@ body:has(#config:target)    .nb[href="#config"] {
 }
 .cat .box img { width: 100%; height: 100%; object-fit: contain; }
 .cat.is-on { box-shadow: inset 0 -3px #000; font-weight: 800; }
+=======
+.category-grid {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.category-card {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.category-visual {
+  overflow: hidden;
+  background: #c5d7c2;
+  transition: transform .2s ease;
+}
+.category-visual img { width: 100%; height: 100%; object-fit: cover; }
+.category-grid li:nth-child(4n + 2) .category-visual { background: #c7d7e1; }
+.category-grid li:nth-child(4n + 3) .category-visual { background: #efece2; }
+.category-grid li:nth-child(4n) .category-visual { background: #e4e8e9; }
+.category-name {
+  position: relative;
+  padding: 10px 8px;
+  background: #fff;
+  font-size: clamp(.82rem, 2.4vw, 1rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 601px) {
+  .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1025px) {
+  .category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1320px) {
+  .category-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .category-card:hover { transform: translateY(-3px); box-shadow: 0 5px 12px #00000014; }
+  .category-card:hover .category-visual { transform: scale(1.03); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .category-card, .category-visual { transition: none; }
+  .category-card:hover, .category-card:hover .category-visual { transform: none; }
+}
+>>>>>>> Stashed changes
 
 /* Tarjetas de producto de la categoría */
 .cards {
@@ -970,28 +987,7 @@ body:has(#config:target)    .nb[href="#config"] {
   font-weight: 800;
   line-height: 1.25;
 }
-.empty-cat {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-width: 520px;
-  padding: 20px 24px;
-  border-radius: 18px;
-  background: #f7f1ec;
-}
-.empty-cat b { font-size: 1.1rem; }
-.empty-cat p { font-weight: 500; opacity: 0.85; }
-
-@media (min-width: 601px) {
-  .cat-row { justify-content: space-around; flex-wrap: wrap; gap: 12px; }
-  .cat { gap: 8px; padding: 4px 8px; font-size: 1rem; }
-  .cat.is-on { padding-bottom: 8px; }
-  .cards { gap: 22px; }
-  .tile { border-radius: 28px; }
-  .tile-caption { padding: 28px 16px 14px; }
-  .empty-cat { padding: 28px 24px; gap: 8px; border-radius: var(--radius); }
-}
-
+@media (min-width: 601px) { .cards { gap: 22px; } .tile { border-radius: 28px; } }
 
 /* =====================================================================
    12. VISTAS: FAVORITOS, PEDIDOS, USUARIOS
@@ -1055,8 +1051,6 @@ body:has(#config:target)    .nb[href="#config"] {
 }
 .status.done { background: var(--brown-dark); color: var(--white); }
 
-.chat-fab { display: none; }
-
 @media (min-width: 601px) {
   .page-head { min-height: 64px; font-size: clamp(1rem, 3.5vw, 1.25rem); letter-spacing: 1px; }
   .rows { gap: 14px; }
@@ -1071,22 +1065,6 @@ body:has(#config:target)    .nb[href="#config"] {
   .pic { width: 56px; height: 56px; }
   .status { padding: 10px 18px; font-size: 1rem; }
 
-  /* Botón flotante de chat (se queda abajo a la derecha de la vista) */
-  .chat-fab {
-    position: sticky;
-    bottom: 28px;
-    align-self: flex-end;
-    margin-top: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 22px;
-    border-radius: 16px;
-    background: var(--brown-dark);
-    color: var(--white);
-    font-weight: 800;
-    cursor: pointer;
-  }
 }
 
 
@@ -1105,48 +1083,6 @@ body:has(#config:target)    .nb[href="#config"] {
   color: var(--white);
   font-weight: 700;
 }
-.toggle-row { cursor: pointer; }
-
-.toggle {
-  position: relative;
-  flex: none;
-  width: 54px;
-  height: 30px;
-  border-radius: var(--radius-pill);
-  background: var(--white);
-  cursor: pointer;
-}
-.toggle::after {
-  content: "";
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--orange);
-  transition: left 0.15s, right 0.15s, background 0.15s;
-}
-.tog-notif {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-  width: 0;
-  height: 0;
-}
-.cfg-row:has(.tog-notif:not(:checked)) .toggle { background: #e8d8ce; }
-.cfg-row:has(.tog-notif:not(:checked)) .toggle::after {
-  right: auto;
-  left: 4px;
-  background: #9a7a6a;
-}
-.btn-outline {
-  padding: 6px 14px;
-  border: 2px solid var(--white);
-  border-radius: var(--radius-pill);
-  color: var(--white);
-  font-weight: 800;
-}
 .btn-logout {
   align-self: flex-start;
   padding: 14px 18px;
@@ -1159,7 +1095,6 @@ body:has(#config:target)    .nb[href="#config"] {
 @media (min-width: 601px) {
   .cfg-stack { gap: 18px; max-width: 720px; }
   .cfg-row { gap: 16px; padding: 18px 24px; }
-  .btn-outline { padding: 8px 18px; }
   .btn-logout { padding: 14px 22px; }
 }
 
@@ -1257,8 +1192,15 @@ body:has(#config:target)    .nb[href="#config"] {
    15. OVERLAYS: CHAT Y TOAST DE PEDIDO
    ===================================================================== */
 /* Chat: pantalla completa en móvil */
+.overlay { position: fixed; z-index: 50; }
 .overlay-chat {
   inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
   flex-direction: column;
   background: var(--brown-dark);
   color: var(--white);
@@ -1350,6 +1292,7 @@ body:has(#config:target)    .nb[href="#config"] {
   .overlay-chat {
     inset: 96px max(24px, 2vw) 24px auto;
     width: min(420px, calc(100vw - 32px));
+    height: auto;
     border: 4px solid var(--orange);
     border-radius: 48px 48px 36px 36px;
     box-shadow: 0 20px 60px #0006;
@@ -1383,7 +1326,7 @@ body:has(#config:target)    .nb[href="#config"] {
 .i-back { background-color: currentColor; }
 
 .btn, .role-card, .nb, .icon-btn, .back-link, .back-fab,
-.chat-btn, .close-x, .chip, .cat, .category-art, .role-bunny {
+.chat-btn, .close-x, .chip, .category-art, .role-bunny {
   transition: transform var(--motion-soft) ease-in-out,
               opacity var(--motion-soft) ease-in-out,
               filter var(--motion-soft) ease-in-out,
@@ -1405,7 +1348,7 @@ body:has(#config:target)    .nb[href="#config"] {
 }
 
 /* Los cinco SVG tienen su propio cuadrado de fondo integrado. */
-.chip .icon-frame, .cat .box {
+.chip .icon-frame {
   background: transparent;
   overflow: visible;
   border: 0;
@@ -1419,31 +1362,281 @@ body:has(#config:target)    .nb[href="#config"] {
   filter: grayscale(1);
   transform: scale(1);
 }
-.chip:hover .category-art, .cat:hover .category-art,
-.chip:focus-visible .category-art, .cat:focus-visible .category-art {
+.chip:hover .category-art,
+.chip:focus-visible .category-art {
   filter: grayscale(0);
   transform: scale(1.09);
 }
-.chip:active .category-art, .cat:active .category-art {
-  filter: grayscale(0);
-  transform: scale(1);
-}
-/* La categoría que coincide con el panel visible permanece a color. */
-.cat.is-on .category-art {
+.chip:active .category-art {
   filter: grayscale(0);
   transform: scale(1);
 }
 /* Alternativa sin movimiento para usuarios que lo solicitan. */
 @media (prefers-reduced-motion: reduce) {
   .icon, .btn, .role-card, .nb, .icon-btn, .back-link, .back-fab,
-  .chat-btn, .close-x, .chip, .cat, .category-art, .role-bunny {
+  .chat-btn, .close-x, .chip, .category-art, .role-bunny {
     transition: none !important;
   }
   .btn:hover, .role-card:hover, .nb:hover, .icon-btn:hover,
   .back-link:hover, .back-fab:hover, .chat-btn:hover, .close-x:hover,
+<<<<<<< Updated upstream
   .chip:hover .category-art, .cat:hover .category-art,
   .role-bunny:hover, .btn:active, .role-card:active, .nb:active,
   .chip:active .category-art, .cat:active .category-art {
     transform: none !important;
   }
 }
+=======
+  .chip:hover .category-art,
+  .role-option:has(.role-card:hover) .role-bunny, .btn:active, .role-card:active, .nb:active,
+  .chip:active .category-art {
+    transform: none !important;
+  }
+}
+
+
+/* =====================================================================
+   18. INICIO — HEADER Y BANNER (las demás vistas no se modifican)
+   ===================================================================== */
+#inicio { gap: 18px; }
+#inicio .home-grid {
+  display: grid;
+  flex: none;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+@media (min-width: 1025px) {
+  #inicio .home-grid {
+    grid-template-columns: minmax(0, 1fr) clamp(260px, 28vw, 380px);
+    min-height: 520px;
+    gap: 24px;
+  }
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+  #inicio .home-grid { gap: 24px; }
+}
+#inicio .map-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+@media (min-width: 601px) {
+  #inicio .map-col { grid-template-rows: auto minmax(0, 1fr); gap: 16px; }
+}
+#inicio .home-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
+  padding: 10px 14px;
+  background: #faf6f1;
+  border: 1px solid #eaded1;
+  border-radius: 20px;
+  position: relative;
+  z-index: 20;
+}
+#inicio .home-search {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e0d3c7;
+}
+#inicio .home-search:focus-within { outline: 2px solid var(--orange-bright); outline-offset: 2px; }
+#inicio .home-search-icon { width: 20px; height: 20px; }
+#inicio .home-search input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%; min-width: 0; height: 100%;
+  border: 0; outline: 0; background: transparent;
+  color: var(--ink); font: inherit; font-size: .88rem; font-weight: 500;
+}
+#inicio .home-header-tools { display: flex; align-items: center; gap: 10px; min-width: 0; }
+#inicio .home-menu-wrap { position: relative; min-width: 0; }
+#inicio .home-tool {
+  display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+  height: 46px; padding: 0 12px;
+  border: 1px solid #e0d3c7; border-radius: 13px;
+  background: #fff; color: var(--brown-dark); cursor: pointer;
+  white-space: nowrap; font: inherit; font-size: .83rem;
+  transition: background-color .2s ease-in-out, transform .2s ease-in-out;
+}
+#inicio .home-tool:hover { background: #f9eee4; transform: translateY(-1px); }
+#inicio .home-tool:active { transform: scale(.97); }
+#inicio .home-location-symbol { width: 16px; height: 22px; object-fit: contain; }
+#inicio .home-location-name { max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+#inicio .home-round-tool { position: relative; width: 46px; padding: 0; font-size: 1.25rem; }
+#inicio .home-notification-dot:not([hidden]) { position: absolute; width: 9px; height: 9px; top: 8px; right: 8px; border: 2px solid white; border-radius: 50%; background: var(--orange-bright); }
+#inicio .home-profile { padding: 0 9px; }
+#inicio .home-avatar { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--brown-dark); color: #fff; font-weight: 800; }
+#inicio .home-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+  height: clamp(155px, 18.4vw, 235px);
+  flex: none;
+  padding: clamp(14px, 2vw, 25px);
+  border-radius: 26px;
+  overflow: hidden;
+  background-color: #f0dbc4;
+  background-image: url("assets/images/banner-hamster.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+}
+#inicio .home-hero-content { position: relative; z-index: 1; width: min(54%, 570px); color: var(--brown-dark); }
+#inicio .home-hero h1 { font-size: clamp(1.2rem, 2.05vw, 2.1rem); line-height: 1.12; font-weight: 900; max-width: 15ch; }
+#inicio .home-hero p { font-size: clamp(.77rem, .95vw, .92rem); line-height: 1.4; font-weight: 600; max-width: 48ch; margin-top: 6px; }
+#inicio .home-hero-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  margin-top: 10px; padding: 9px 16px; min-height: 39px; border: 0; cursor: pointer; font-family: inherit;
+  border: 0; cursor: pointer; font: inherit; border-radius: 13px; background: var(--orange); color: var(--brown-dark);
+  font-size: .88rem; font-weight: 800;
+  transition: transform .2s ease-in-out, background-color .2s ease-in-out;
+}
+#inicio .home-hero-button img { width: 18px; height: 18px; }
+#inicio .home-hero-button:hover { transform: scale(1.025); background: var(--peach); }
+#inicio .home-hero-button:active { transform: scale(.98); }
+/* Las cinco categorías y el mapa mantienen su diseño y sus controles originales. */
+@media (min-width: 601px) {
+  #inicio .map-col { grid-template-rows: auto minmax(0, 1fr); gap: 16px; }
+  #inicio .chips, #inicio .map-box { grid-area: 2 / 1; }
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+  #inicio .home-header { gap: 10px; padding: 9px 10px; }
+  #inicio .home-header-tools { gap: 6px; }
+  #inicio .home-location-name { max-width: 78px; }
+  #inicio .home-tool { padding-inline: 8px; }
+  #inicio .home-round-tool { padding: 0; }
+  #inicio .home-hero { height: clamp(150px, 20vw, 185px); background-position: center center; }
+  #inicio .home-hero-content { width: 62%; }
+}
+@media (max-width: 600px) {
+  /* Inicio tiene su propio encabezado: no se duplica la topbar existente. */
+  body:has(#inicio.is-current) .app .topbar { display: none; }
+  #inicio .home-header { grid-template-columns: 1fr; gap: 12px; padding: 12px; }
+  #inicio .home-header-tools { grid-row: 1; justify-content: space-between; gap: 8px; }
+  #inicio .home-search { grid-row: 2; width: 100%; }
+  #inicio .home-location-name { max-width: min(40vw, 190px); }
+  #inicio .home-hero {
+    height: clamp(190px, 54vw, 235px); min-height: 0; padding: 13px 15px;
+    align-items: flex-start;
+    background-size: cover; background-position: 58% center;
+  }
+  #inicio .home-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, #f0dbc4ed 0%, #f0dbc4db 50%, #f0dbc400 85%); }
+  #inicio .home-hero-content { width: 100%; }
+  #inicio .home-hero h1 { font-size: clamp(1.15rem, 5.3vw, 1.55rem); max-width: 15ch; }
+  #inicio .home-hero p { font-size: .72rem; max-width: 34ch; }
+  #inicio .home-hero-button { margin-top: 9px; font-size: .75rem; padding: 7px 11px; min-height: 35px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #inicio .home-tool, #inicio .home-hero-button { transition: none; }
+}
+
+/* =============================================================
+   Iconos SVG de Inicio
+   ============================================================= */
+#inicio .home-bell,
+#inicio .home-chevron,
+#inicio .home-search-icon,
+#inicio .home-hero-button img {
+  display: block;
+  flex: none;
+  object-fit: contain;
+}
+#inicio .home-bell { width: 25px; height: 25px; }
+#inicio .home-chevron { width: 16px; height: 16px; }
+#inicio .home-avatar {
+  display: block;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #eadbcc;
+}
+/* Mantener el mapa original debajo del banner con desplazamiento dentro de la vista. */
+#inicio { overflow-y: auto; }
+#inicio .map-box { width: 100%; }
+@media (min-width: 1025px) {
+  #inicio .map-box { min-height: 320px; }
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+  #inicio .map-box { min-height: 340px; }
+}
+@media (max-width: 600px) {
+  #inicio .map-box { height: 170px; }
+  #inicio .home-hero { background-position: 61% center; }
+}
+
+/* Formularios y estados de las vistas conectadas. */
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+button { font: inherit; }
+button:disabled { opacity: .65; cursor: wait; }
+.auth-card fieldset { display: grid; gap: clamp(12px, 2vw, 20px); border: 0; min-width: 0; }
+.auth-card legend { font-weight: 800; padding: 0 0 8px; }
+.auth-card #seller-fields > p { font-size: .9rem; }
+.auth-card .link-soft { text-align: center; }
+.form-feedback { flex: none; color: var(--brown-dark); }
+.form-feedback.is-error { color: #9b2d15; }
+.auth-card .form-feedback, .overlay-chat .form-feedback { color: var(--white); }
+.overlay-chat .form-feedback { padding: 0 16px 14px; }
+.view-actions { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 10px; }
+.view-actions .btn, .edit-form .btn, .row-card .btn, .detail-card .btn { min-height: 42px; padding: 8px 14px; }
+.view-stack, .edit-form { display: grid; align-content: start; gap: 14px; min-width: 0; }
+.view-note { padding: 14px 16px; border-radius: 14px; background: #f7f1ec; color: var(--brown-dark); }
+.view-note.is-error { background: #fbe8dc; color: #8a2b16; }
+.view .row-card { flex-wrap: wrap; overflow-wrap: anywhere; }
+.view-box { padding: clamp(14px, 2.5vw, 22px); border: 1px solid #e5d8cd; border-radius: 18px; background: #faf6f2; overflow-wrap: anywhere; }
+.view-box p { line-height: 1.45; }
+.fields-grid, .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; }
+.field { display: grid; gap: 5px; align-content: start; min-width: 0; font-weight: 700; }
+.field input:not([type=checkbox]), .field textarea, .field select {
+  width: 100%; min-height: 42px; padding: 8px 10px; border: 1px solid #a98874;
+  border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-weight: 500;
+}
+.field textarea { min-height: 80px; resize: vertical; }
+.field-wide { grid-column: 1 / -1; }
+.field-check { grid-template-columns: auto 1fr; align-items: center; padding-block: 8px; }
+.field-check input { width: 19px; height: 19px; accent-color: var(--brown-dark); }
+.control-small { width: min(100%, 290px); }
+.category-card[aria-current=true] { outline: 3px solid var(--orange-active); outline-offset: -3px; }
+.category-visual.category-icon { display: grid; place-items: center; }
+.category-visual.category-icon img { width: min(54%, 110px); height: auto; object-fit: contain; }
+.media-placeholder, .category-grid li .category-visual.media-placeholder { background: #9cbd8a; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.product-tag { display: block; font-size: .8rem; font-weight: 600; }
+.detail-card .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.detail-card .field { max-width: 125px; }
+.detail .view-note { margin: 64px 16px 16px; }
+.overlay-chat[open] { display: flex; }
+.overlay-chat::backdrop { background: #2613075e; }
+.overlay-chat button { border: 0; background: transparent; }
+.overlay-chat h2 { font: inherit; }
+.overlay-chat .bubble { overflow-wrap: anywhere; }
+.overlay-chat .bubble-own { align-self: flex-end; background: #74472f; border-radius: 16px 16px 6px 16px; }
+.overlay-chat .chat-form input:focus-visible { outline: 2px solid var(--orange-bright); }
+.overlay-pedido { display: flex; }
+.overlay-pedido .toast { max-width: calc(100vw - 24px); white-space: normal; }
+@media (prefers-reduced-motion: no-preference) {
+  .overlay-pedido:not([hidden]) .toast { animation: toastLife 4.5s ease forwards; }
+  @keyframes toastLife {
+    0%, 82% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+}
+.map-status.map-note { inset: auto 6px 6px 6px; padding: 5px; border-radius: 6px; background: #fffdf0ed; pointer-events: none; }
+.map-info { display: grid; gap: 5px; color: #291508; }
+.map-info a { text-decoration: underline; }
+.management-link[aria-current=page] { background: var(--brown-dark); color: var(--white); }
+.management-data { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 8px; }
+.management-data dt { font-size: .8rem; font-weight: 700; }
+.management-data dd { margin: 0; }
+.metric-grid strong { display: block; font-size: 1.45rem; }
+@media (max-width: 600px) {
+  .view-actions .btn { font-size: .86rem; }
+}
+>>>>>>> Stashed changes
