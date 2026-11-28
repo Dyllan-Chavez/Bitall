@@ -123,7 +123,6 @@
 
   <!-- ========== Inicio ========== -->
   <section class="panel view" id="inicio">
-    <div class="home-content">
     <!-- Encabezado exclusivo de Inicio. El resto de las vistas conserva su navegación. -->
     <header class="home-header" aria-label="Herramientas de inicio">
       <div class="home-search" role="search">
@@ -177,30 +176,31 @@
       </div>
     </section>
 
-    <div class="home-grid">
-      <div class="map-col">
-        <div class="chips" aria-label="Ir a categoría">
-          <a class="chip" href="#categorias?grupo=comida"><span class="icon-frame"><img class="category-art" src="assets/icons/icon-comida.svg" alt="" aria-hidden="true"></span>Comida</a>
-          <a class="chip" href="#categorias?grupo=bebidas"><span class="icon-frame"><img class="category-art" src="assets/icons/icon-bebidas.svg" alt="" aria-hidden="true"></span>Bebidas</a>
-          <a class="chip" href="#categorias?grupo=postres"><span class="icon-frame"><img class="category-art" src="assets/icons/icon-postres.svg" alt="" aria-hidden="true"></span>Postres</a>
-          <a class="chip" href="#categorias?grupo=artesanias"><span class="icon-frame"><img class="category-art" src="assets/icons/icon-artesanias.svg" alt="" aria-hidden="true"></span>Artesanías</a>
-          <a class="chip" href="#categorias?grupo=otros"><span class="icon-frame"><img class="category-art" src="assets/icons/icon-otros.svg" alt="" aria-hidden="true"></span>Otros</a>
+    <div class="home-market">
+      <div class="home-grid">
+        <div class="map-col">
+          <div class="chips" aria-label="Ir a categoría">
+            <a class="chip" href="#categorias?grupo=comida"><span class="icon-frame"><img class="category-art" src="assets/icons/icon-comida.svg" alt="" aria-hidden="true"></span>Comida</a>
+            <a class="chip" href="#categorias?grupo=bebidas"><span class="icon-frame"><img class="category-art" src="assets/icons/icon-bebidas.svg" alt="" aria-hidden="true"></span>Bebidas</a>
+            <a class="chip" href="#categorias?grupo=postres"><span class="icon-frame"><img class="category-art" src="assets/icons/icon-postres.svg" alt="" aria-hidden="true"></span>Postres</a>
+            <a class="chip" href="#categorias?grupo=artesanias"><span class="icon-frame"><img class="category-art" src="assets/icons/icon-artesanias.svg" alt="" aria-hidden="true"></span>Artesanías</a>
+            <a class="chip" href="#categorias?grupo=otros"><span class="icon-frame"><img class="category-art" src="assets/icons/icon-otros.svg" alt="" aria-hidden="true"></span>Otros</a>
+          </div>
+          <div class="map-box" aria-label="Mapa interactivo">
+            <div id="google-map" class="google-map" role="region" aria-label="Mapa interactivo"></div>
+            <p id="map-status" class="map-status" role="status">El mapa se cargará al abrir Inicio.</p>
+          </div>
         </div>
-        <div class="map-box" aria-label="Mapa interactivo">
-          <div id="google-map" class="google-map" role="region" aria-label="Mapa interactivo"></div>
-          <p id="map-status" class="map-status" role="status">El mapa se cargará al abrir Inicio.</p>
-        </div>
+        <aside class="near">
+          <h2 class="near-title">Cerca de ti</h2>
+          <div id="home-results" aria-live="polite"></div>
+        </aside>
       </div>
-      <aside class="near">
-        <h2 class="near-title">Cerca de ti</h2>
-        <div id="home-results" aria-live="polite"></div>
-      </aside>
-    </div>
-    </div>
-    <div class="assistant-dock">
-      <button class="assistant-bubble" id="assistant-open" type="button" aria-label="Abrir asistente de BITALL" aria-haspopup="dialog" aria-controls="assistant-dialog">
-        <img src="assets/images/asistente.png" alt="">
-      </button>
+      <div class="assistant-dock">
+        <button class="assistant-bubble" id="assistant-open" type="button" aria-label="Abrir asistente de BITALL" aria-haspopup="dialog" aria-controls="assistant-dialog">
+          <img src="assets/images/asistente.png" alt="">
+        </button>
+      </div>
     </div>
   </section>
 

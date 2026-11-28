@@ -60,7 +60,6 @@ function show(page) {
     active = $(page);
     active.classList.add('is-current');
     active.scrollTop = 0;
-    if (page === 'inicio') active.querySelector('.home-content').scrollTop = 0;
     active.tabIndex = -1;
     active.focus({ preventScroll: true });
   }
