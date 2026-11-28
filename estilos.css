@@ -156,13 +156,17 @@ body:has(.view:target) .app { display: grid; }
 #chat-marco:checked ~ .overlay-chat-marco,
 #chat-rosa:checked ~ .overlay-chat-rosa,
 #chat-catedral:checked ~ .overlay-chat-catedral,
-#chat-luz:checked ~ .overlay-chat-luz { display: flex; }
+#chat-luz:checked ~ .overlay-chat-luz,
+#chat-telar:checked ~ .overlay-chat-telar,
+#chat-beto:checked ~ .overlay-chat-beto { display: flex; }
 
 #tog-pedido-helena:checked ~ .overlay-pedido-helena,
 #tog-pedido-marco:checked ~ .overlay-pedido-marco,
 #tog-pedido-rosa:checked ~ .overlay-pedido-rosa,
 #tog-pedido-catedral:checked ~ .overlay-pedido-catedral,
-#tog-pedido-luz:checked ~ .overlay-pedido-luz {
+#tog-pedido-luz:checked ~ .overlay-pedido-luz,
+#tog-pedido-telar:checked ~ .overlay-pedido-telar,
+#tog-pedido-beto:checked ~ .overlay-pedido-beto {
   display: flex;
   animation: toastLife 3s ease forwards;
 }
