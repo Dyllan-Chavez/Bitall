@@ -139,7 +139,8 @@ export function avatar(className, value) {
 }
 
 export function media(className, value, title = '') {
-  const src = imageUrl(value);
+  const local = typeof value === 'string' && /^\/assets\/images\/categorias\/[a-z0-9-]+\.jpg$/.test(value);
+  const src = local ? value : imageUrl(value);
   const box = el('span', { class: `${className}${src ? '' : ' media-placeholder'}`, 'aria-hidden': !src ? 'true' : null });
   if (src) {
     const image = el('img', { src, alt: title, loading: 'lazy', referrerpolicy: 'no-referrer' });

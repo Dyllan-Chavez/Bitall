@@ -5,9 +5,12 @@ venv/
 # Archivos generados por Python
 __pycache__/
 *.pyc
+*.pyo
 
 # Variables de entorno
 .env
+.env.*
+!.env.example
 
 # Credenciales privadas de Firebase
 backend/credentials/
@@ -20,7 +23,6 @@ firebase-debug*.log
 firestore-debug.log
 ui-debug.log
 
-# Credenciales privadas
-backend/credentials/
+# Otros nombres de archivos de credenciales
 **/*firebase-adminsdk*.json
 **/*service-account*.json

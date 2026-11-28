@@ -100,7 +100,7 @@ function productEdit(item, context) {
     field('stock', 'Inventario', { type: 'number', min: 0, max: 1000000, required: true, value: item?.stock }),
     field('categoriaId', 'Categoría', { value: item?.categoriaId, options: [{ value: '', label: 'Selecciona una categoría' }, ...categories], required: true }),
     !item && field('comercioId', 'Comercio', { options: [{ value: '', label: 'Selecciona un comercio' }, ...choices(context.stores)], required: true }),
-    field('imagenUrl', 'URL HTTPS de imagen (opcional)', { type: 'url', maxlength: 1500, value: item?.imagenUrl?.startsWith('https:') ? item.imagenUrl : '' }),
+    field('imagenUrl', 'Imagen HTTPS o del catálogo (opcional)', { maxlength: 1500, value: item?.imagenUrl }),
     field('descripcion', 'Descripción', { type: 'textarea', maxlength: 1000, value: item?.descripcion, wide: true }),
     field('disponible', 'Disponible en el catálogo', { type: 'checkbox', value: item?.disponible ?? true }),
   ].filter(Boolean);

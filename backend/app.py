@@ -9,6 +9,7 @@ from werkzeug.exceptions import HTTPException
 
 from config import BACKEND, ROOT, browser_config
 from market.accounts import accounts
+from market.assistant import assistant
 from market.catalog import catalog
 from market.management import management
 from market.shopping import shopping
@@ -16,6 +17,7 @@ from market.validation import ApiError
 
 
 def create_app():
+    load_dotenv(BACKEND / ".env.local")
     load_dotenv(BACKEND / ".env")
     app = Flask(__name__, static_folder=None)
     app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
@@ -26,7 +28,7 @@ def create_app():
         CORS(app, resources={r"/api/.*": {"origins": origins}},
              allow_headers=["Authorization", "Content-Type"], supports_credentials=False)
 
-    for blueprint in (accounts, catalog, management, shopping):
+    for blueprint in (accounts, assistant, catalog, management, shopping):
         app.register_blueprint(blueprint, url_prefix="/api")
 
     @app.get("/api/config")

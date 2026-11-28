@@ -1485,8 +1485,18 @@ body:has(#config.is-current)    .nb[href="#config"] {
   background: var(--surface-soft);
   box-shadow: var(--shadow-card);
 }
-/* Mantener el mapa original debajo del banner con desplazamiento dentro de la vista. */
-#inicio { overflow-y: auto; }
+/* El catálogo conserva su desplazamiento y la burbuja ocupa su propia franja. */
+#inicio { overflow: hidden; gap: 0; padding-bottom: 0; }
+.home-content {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  gap: 16px;
+  overflow: auto;
+}
+.home-content > * { flex: none; }
+@media (min-width: 601px) { .home-content { gap: 24px; } }
 #inicio .map-box { width: 100%; }
 @media (min-width: 1025px) {
   #inicio .map-box { min-height: 320px; }
@@ -1585,6 +1595,124 @@ button:disabled { opacity: .65; cursor: wait; }
 }
 .search-clear .icon { width: 16px; height: 16px; }
 .search-clear:hover { background: var(--surface-hover); }
+
+.assistant-dock {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  padding: 7px 1px 8px;
+}
+.assistant-bubble {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--orange-bright);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+}
+.assistant-bubble img { width: 100%; height: 100%; object-fit: cover; }
+.assistant-bubble:hover { box-shadow: 0 0 0 3px var(--surface), var(--shadow-card); }
+.assistant-dialog {
+  position: fixed;
+  inset: auto max(18px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) auto;
+  margin: 0;
+  width: min(390px, calc(100% - 36px));
+  max-height: min(570px, calc(100dvh - 36px));
+  padding: 0;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+.assistant-dialog[open] { display: flex; flex-direction: column; }
+.assistant-dialog::backdrop { background: rgb(25 12 6 / .42); }
+.assistant-dialog header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.assistant-dialog h2 { font-size: 1.02rem; }
+.assistant-dialog header button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-soft);
+  cursor: pointer;
+}
+.assistant-dialog header img { width: 16px; height: 16px; filter: var(--filter-icon, none); }
+.assistant-log {
+  min-height: min(170px, 25dvh);
+  padding: 14px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.assistant-log p {
+  width: fit-content;
+  max-width: 90%;
+  margin-bottom: 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  font-size: .9rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--surface-soft);
+}
+.assistant-log .assistant-question { margin-inline-start: auto; background: var(--peach); color: var(--brown-dark); }
+.assistant-suggestions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 14px 10px;
+}
+.assistant-suggestions button {
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: .8rem;
+  cursor: pointer;
+}
+.assistant-suggestions button:hover { background: var(--surface-hover); }
+.assistant-feedback { margin: 0 14px 6px; }
+.assistant-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+}
+.assistant-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.assistant-form .btn { padding-inline: 12px; }
+.product-photo { min-width: 0; }
+.product-photo-credit { display: block; margin-top: 6px; color: var(--ink); font-size: .75rem; }
+.product-photo-credit a { text-decoration: underline; }
+@media (max-width: 600px) {
+  .assistant-bubble { width: 52px; height: 52px; }
+  .assistant-dialog { bottom: max(12px, env(safe-area-inset-bottom)); }
+}
 #home-results { display: grid; gap: 12px; min-width: 0; }
 .category-search-link, .account-link {
   display: flex;
