@@ -162,13 +162,21 @@ body:has(.view.is-current) .app { display: grid; }
 /* Logo BITALL completo: el archivo es negro y se presenta en blanco sobre fondos oscuros. */
 .logo-mark {
   display: block;
+<<<<<<< Updated upstream
   width: clamp(190px, 30vw, 250px);
+=======
+  width: clamp(138px, 20vw, 190px);
+>>>>>>> Stashed changes
   height: auto;
   object-fit: contain;
   filter: brightness(0) invert(1);
 }
 @media (max-width: 600px) {
+<<<<<<< Updated upstream
   .topbar .logo-mark { width: 120px; max-height: 58px; }
+=======
+  .topbar .logo-mark { width: 120px; max-height: 48px; }
+>>>>>>> Stashed changes
 }
 @media (min-width: 601px) and (max-width: 1024px) {
   .sidebar .logo-mark { width: 80px; max-height: 70px; }
@@ -215,6 +223,10 @@ body:has(.view.is-current) .app { display: grid; }
 .topbar .icon,
 .sidebar .icon,
 .chat-btn .icon,
+<<<<<<< Updated upstream
+=======
+.chat-fab .icon,
+>>>>>>> Stashed changes
 .close-x .icon,
 .overlay-chat .icon,
 .send .icon {
@@ -225,18 +237,32 @@ body:has(.view.is-current) .app { display: grid; }
 @media (min-width: 601px) {
   .sidebar .nb .icon { filter: brightness(0); }
 }
+<<<<<<< Updated upstream
 body:has(#inicio.is-current)    .nb[href="#inicio"] .icon,
 body:has(.view-cat.is-current)  .nb[href="#categorias"] .icon,
 body:has(#favoritos.is-current) .nb[href="#favoritos"] .icon,
 body:has(#pedidos.is-current)   .nb[href="#pedidos"] .icon,
 body:has(#mensajes.is-current) .nb[href="#mensajes"] .icon,
 body:has(#config.is-current)    .nb[href="#config"] .icon {
+=======
+body:has(#inicio:target)    .nb[href="#inicio"] .icon,
+body:has(.view-cat:target)  .nb[href="#categorias"] .icon,
+body:has(#favoritos:target) .nb[href="#favoritos"] .icon,
+body:has(#pedidos:target)   .nb[href="#pedidos"] .icon,
+body:has(#usuarios:target)  .nb[href="#usuarios"] .icon,
+body:has(#config:target)    .nb[href="#config"] .icon {
+>>>>>>> Stashed changes
   filter: brightness(0) invert(1);
 }
 /* En móvil, categorías y usuarios resaltan respectivamente Inicio y Config. */
 @media (max-width: 600px) {
+<<<<<<< Updated upstream
   body:has(.view-cat.is-current) .nb[href="#inicio"] .icon,
   body:has(#usuarios.is-current) .nb[href="#config"] .icon {
+=======
+  body:has(.view-cat:target) .nb[href="#inicio"] .icon,
+  body:has(#usuarios:target) .nb[href="#config"] .icon {
+>>>>>>> Stashed changes
     filter: brightness(0) invert(1);
   }
 }
@@ -402,8 +428,11 @@ body:has(#config.is-current)    .nb[href="#config"] .icon {
 }
 .role-bunny {
   display: block;
+<<<<<<< Updated upstream
   justify-self: center;
   pointer-events: none;
+=======
+>>>>>>> Stashed changes
   width: clamp(74px, 10vw, 112px);
   max-height: 124px;
   height: auto;
@@ -411,6 +440,14 @@ body:has(#config.is-current)    .nb[href="#config"] .icon {
   filter: brightness(0) saturate(100%) invert(77%) sepia(24%) saturate(598%) hue-rotate(338deg) brightness(89%) contrast(87%);
   transition: transform 0.3s ease;
 }
+<<<<<<< Updated upstream
+=======
+.role-bunny:hover { transform: translateY(8px); }
+@media (prefers-reduced-motion: reduce) {
+  .role-bunny { transition: none; }
+  .role-bunny:hover { transform: none; }
+}
+>>>>>>> Stashed changes
 .roles-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -426,6 +463,10 @@ body:has(#config.is-current)    .nb[href="#config"] .icon {
   justify-content: flex-start;
   gap: 14px;
   padding: 30px 22px;
+<<<<<<< Updated upstream
+=======
+  min-height: 360px;
+>>>>>>> Stashed changes
   border-radius: 28px;
   background: var(--orange);
   color: var(--ink);
@@ -449,10 +490,18 @@ body:has(#config.is-current)    .nb[href="#config"] .icon {
 @media (min-width: 601px) {
   #roles { padding: 50px 24px 96px; }
   .roles-grid {
+<<<<<<< Updated upstream
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px clamp(28px, 4vw, 56px);
   }
   .role-card {
+=======
+    grid-template-columns: repeat(2, minmax(320px, 1fr));
+    gap: 24px clamp(28px, 4vw, 56px);
+  }
+  .role-card {
+    min-height: 474px;
+>>>>>>> Stashed changes
     gap: 18px;
     padding: 28px 24px 34px;
     border-radius: 34px;
@@ -1335,8 +1384,13 @@ body:has(#config.is-current)    .nb[href="#config"] {
   align-items: center;
   column-gap: 16px;
   padding: 10px 14px;
+<<<<<<< Updated upstream
   background: var(--surface-soft);
   border: 1px solid var(--border);
+=======
+  background: #faf6f1;
+  border: 1px solid #eaded1;
+>>>>>>> Stashed changes
   border-radius: 20px;
   position: relative;
   z-index: 20;
@@ -1349,11 +1403,19 @@ body:has(#config.is-current)    .nb[href="#config"] {
   height: 46px;
   padding: 0 16px;
   border-radius: 999px;
+<<<<<<< Updated upstream
   background: var(--surface);
   border: 1px solid var(--border);
 }
 #inicio .home-search:focus-within { outline: 2px solid var(--orange-bright); outline-offset: 2px; }
 #inicio .home-search-icon { width: 20px; height: 20px; }
+=======
+  background: #fff;
+  border: 1px solid #e0d3c7;
+}
+#inicio .home-search:focus-within { outline: 2px solid var(--orange-bright); outline-offset: 2px; }
+#inicio .home-search-icon { display: block; width: 20px; height: 20px; flex: none; object-fit: contain; filter: brightness(0); }
+>>>>>>> Stashed changes
 #inicio .home-search input {
   appearance: none;
   -webkit-appearance: none;
@@ -1361,11 +1423,19 @@ body:has(#config.is-current)    .nb[href="#config"] {
   border: 0; outline: 0; background: transparent;
   color: var(--ink); font: inherit; font-size: .88rem; font-weight: 500;
 }
+<<<<<<< Updated upstream
+=======
+/* Evita la lupa propia del tipo search en implementaciones que la añadan. */
+#inicio .home-search input::-webkit-search-decoration,
+#inicio .home-search input::-webkit-search-results-button,
+#inicio .home-search input::-webkit-search-results-decoration { display: none; }
+>>>>>>> Stashed changes
 #inicio .home-header-tools { display: flex; align-items: center; gap: 10px; min-width: 0; }
 #inicio .home-menu-wrap { position: relative; min-width: 0; }
 #inicio .home-tool {
   display: inline-flex; justify-content: center; align-items: center; gap: 9px;
   height: 46px; padding: 0 12px;
+<<<<<<< Updated upstream
   border: 1px solid var(--border); border-radius: 13px;
   background: var(--surface); color: var(--ink); cursor: pointer;
   white-space: nowrap; font: inherit; font-size: .83rem;
@@ -1378,6 +1448,23 @@ body:has(#config.is-current)    .nb[href="#config"] {
 #inicio .home-round-tool { position: relative; width: 46px; padding: 0; font-size: 1.25rem; }
 #inicio .home-notification-dot:not([hidden]) { position: absolute; width: 9px; height: 9px; top: 8px; right: 8px; border: 2px solid white; border-radius: 50%; background: var(--orange-bright); }
 #inicio .home-profile { padding: 0 9px; }
+=======
+  border: 1px solid #e0d3c7; border-radius: 13px;
+  background: #fff; color: var(--brown-dark); cursor: pointer;
+  white-space: nowrap; font: inherit; font-size: .83rem;
+  transition: background-color .2s ease-in-out, transform .2s ease-in-out;
+}
+#inicio .home-tool:hover { background: #f9eee4; transform: translateY(-1px); }
+#inicio .home-tool:active { transform: scale(.97); }
+#inicio .home-location-symbol { font-size: 1.15rem; line-height: 1; }
+#inicio .home-location-name { max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+#inicio .home-chevron { font-size: 1.2rem; line-height: .7; font-weight: 800; }
+#inicio .home-round-tool { position: relative; width: 46px; padding: 0; font-size: 1.25rem; }
+#inicio .home-bell { font-size: 1.22rem; line-height: 1; }
+#inicio .home-notification-dot:not([hidden]) { position: absolute; width: 9px; height: 9px; top: 8px; right: 8px; border: 2px solid white; border-radius: 50%; background: var(--orange-bright); }
+#inicio .home-profile { padding: 0 9px; }
+#inicio .home-avatar { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--brown-dark); color: #fff; font-weight: 800; }
+>>>>>>> Stashed changes
 #inicio .home-hero {
   position: relative;
   display: flex;
@@ -1389,12 +1476,20 @@ body:has(#config.is-current)    .nb[href="#config"] {
   border-radius: 26px;
   overflow: hidden;
   background-color: #f0dbc4;
+<<<<<<< Updated upstream
   background-image: var(--hero-overlay, linear-gradient(transparent, transparent)), url("assets/images/banner-hamster.png");
+=======
+  background-image: url("assets/images/banner-hamster.png");
+>>>>>>> Stashed changes
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center center;
 }
+<<<<<<< Updated upstream
 #inicio .home-hero-content { position: relative; z-index: 1; width: min(54%, 570px); color: var(--hero-ink, var(--brown-dark)); }
+=======
+#inicio .home-hero-content { position: relative; z-index: 1; width: min(54%, 570px); color: var(--brown-dark); }
+>>>>>>> Stashed changes
 #inicio .home-hero h1 { font-size: clamp(1.2rem, 2.05vw, 2.1rem); line-height: 1.12; font-weight: 900; max-width: 15ch; }
 #inicio .home-hero p { font-size: clamp(.77rem, .95vw, .92rem); line-height: 1.4; font-weight: 600; max-width: 48ch; margin-top: 6px; }
 #inicio .home-hero-button {
@@ -1404,7 +1499,11 @@ body:has(#config.is-current)    .nb[href="#config"] {
   font-size: .88rem; font-weight: 800;
   transition: transform .2s ease-in-out, background-color .2s ease-in-out;
 }
+<<<<<<< Updated upstream
 #inicio .home-hero-button img { width: 18px; height: 18px; }
+=======
+#inicio .home-hero-button img { display: block; width: 18px; height: 18px; filter: brightness(0); }
+>>>>>>> Stashed changes
 #inicio .home-hero-button:hover { transform: scale(1.025); background: var(--peach); }
 #inicio .home-hero-button:active { transform: scale(.98); }
 /* Las cinco categorías y el mapa mantienen su diseño y sus controles originales. */
@@ -1423,7 +1522,11 @@ body:has(#config.is-current)    .nb[href="#config"] {
 }
 @media (max-width: 600px) {
   /* Inicio tiene su propio encabezado: no se duplica la topbar existente. */
+<<<<<<< Updated upstream
   body:has(#inicio.is-current) .app .topbar { display: none; }
+=======
+  body:has(#inicio:target) .app .topbar { display: none; }
+>>>>>>> Stashed changes
   #inicio .home-header { grid-template-columns: 1fr; gap: 12px; padding: 12px; }
   #inicio .home-header-tools { grid-row: 1; justify-content: space-between; gap: 8px; }
   #inicio .home-search { grid-row: 2; width: 100%; }
@@ -1433,7 +1536,11 @@ body:has(#config.is-current)    .nb[href="#config"] {
     align-items: flex-start;
     background-size: cover; background-position: 58% center;
   }
+<<<<<<< Updated upstream
   #inicio .home-hero { --hero-overlay: linear-gradient(to bottom, #f0dbc4ed 0%, #f0dbc4db 50%, #f0dbc400 85%); }
+=======
+  #inicio .home-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, #f0dbc4ed 0%, #f0dbc4db 50%, #f0dbc400 85%); }
+>>>>>>> Stashed changes
   #inicio .home-hero-content { width: 100%; }
   #inicio .home-hero h1 { font-size: clamp(1.15rem, 5.3vw, 1.55rem); max-width: 15ch; }
   #inicio .home-hero p { font-size: .72rem; max-width: 34ch; }
@@ -1444,6 +1551,7 @@ body:has(#config.is-current)    .nb[href="#config"] {
 }
 
 /* =============================================================
+<<<<<<< Updated upstream
    Iconos SVG de Inicio
    ============================================================= */
 #inicio .home-bell,
@@ -1456,6 +1564,19 @@ body:has(#config.is-current)    .nb[href="#config"] {
 }
 #inicio .home-bell { width: 25px; height: 25px; }
 #inicio .home-chevron { width: 16px; height: 16px; }
+=======
+   BITALL v7 — Recursos del encabezado (SVG externos negros)
+   ============================================================= */
+#inicio .home-bell,
+#inicio .home-chevron {
+  display: block;
+  flex: none;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(12%) sepia(21%) saturate(1444%) hue-rotate(330deg) brightness(95%);
+}
+#inicio .home-bell { width: 25px; height: 25px; }
+#inicio .home-chevron { width: 13px; height: 13px; }
+>>>>>>> Stashed changes
 #inicio .home-avatar {
   display: block;
   flex: none;
@@ -1465,6 +1586,7 @@ body:has(#config.is-current)    .nb[href="#config"] {
   object-fit: cover;
   background: #eadbcc;
 }
+<<<<<<< Updated upstream
 .home-profile-tools { display: flex; gap: 4px; }
 #inicio .home-profile-menu summary { display: grid; place-items: center; padding-inline: 6px; list-style: none; }
 .home-profile-menu summary::-webkit-details-marker { display: none; }
@@ -1484,6 +1606,19 @@ body:has(#config.is-current)    .nb[href="#config"] {
   border-radius: 16px;
   background: var(--surface-soft);
   box-shadow: var(--shadow-card);
+=======
+/* Una sola lupa SVG en cada ubicación: se elimina cualquier decoración nativa. */
+#inicio .home-search input { appearance: none; -webkit-appearance: none; }
+#inicio .home-search input::-webkit-search-cancel-button { display: none; }
+#inicio .home-search-icon,
+#inicio .home-hero-button img {
+  display: block;
+  flex: none;
+  background: none;
+  mask: none;
+  -webkit-mask: none;
+  filter: brightness(0);
+>>>>>>> Stashed changes
 }
 /* Mantener el mapa original debajo del banner con desplazamiento dentro de la vista. */
 #inicio { overflow-y: auto; }
@@ -1498,6 +1633,7 @@ body:has(#config.is-current)    .nb[href="#config"] {
   #inicio .map-box { height: 170px; }
   #inicio .home-hero { background-position: 61% center; }
 }
+<<<<<<< Updated upstream
 
 /* Formularios y estados de las vistas conectadas. */
 [hidden] { display: none !important; }
@@ -1793,3 +1929,5 @@ button:disabled { opacity: .65; cursor: wait; }
     --hero-overlay: linear-gradient(180deg, #301b13f5 0%, #3b2419ea 35%, #3b241982 62%, #301b131a 100%);
   }
 }
+=======
+>>>>>>> Stashed changes
