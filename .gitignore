@@ -7,7 +7,7 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Variables de entorno
+# Variables de entornos
 .env
 .env.*
 !.env.example
@@ -26,3 +26,4 @@ ui-debug.log
 # Otros nombres de archivos de credenciales
 **/*firebase-adminsdk*.json
 **/*service-account*.json
+/backend/credentials

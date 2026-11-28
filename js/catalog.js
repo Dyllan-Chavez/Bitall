@@ -222,7 +222,7 @@ function categoryHeading(group, category) {
   return el('div', { class: images.length ? 'category-heading has-photo' : 'category-heading' },
     images.length ? el('div', { class: 'category-banner', 'aria-hidden': 'true' },
       images.map(src => el('img', { src, alt: '' }))) : null,
-    el('h1', {}, group?.label || category?.nombre || 'Categorías'),
+    el('h1', {}, category?.nombre || group?.label || 'Categorías'),
     (group || category) && link('Todas las categorías', '#categorias', 'btn btn-white'));
 }
 
@@ -230,39 +230,43 @@ export async function categories(context) {
   const grid = $('category-grid');
   const results = $('category-results');
   const tools = $('category-tools');
+  const selected = context.params.get('id');
+  $('categorias').scrollTop = 0;
   tools.hidden = true;
+  grid.hidden = Boolean(selected);
   grid.replaceChildren();
   results.replaceChildren(note('Cargando categorías…'));
   const { items } = await publicApi('/categorias', context.signal);
   if (!context.current()) return;
-  const selected = context.params.get('id');
   const key = context.params.get('grupo');
   const group = Object.hasOwn(groups, key) ? groups[key] : null;
   const filtered = group ? items.filter(item => item.grupo ? item.grupo === key : group.terms.test(normalize(item.nombre))) : items;
   const category = filtered.find(item => item.id === selected);
   results.replaceChildren();
-  grid.replaceChildren(...filtered.map(item => el('li', {},
-    el('a', { class: 'category-card', href: params('categorias', { grupo: group ? key : null, id: item.id }),
-      'aria-current': category?.id === item.id ? 'true' : null },
-    categoryVisual(item), el('span', { class: 'category-name' }, item.nombre)))));
+  grid.hidden = Boolean(category);
+  if (!category) {
+    grid.replaceChildren(...filtered.map(item => el('li', {},
+      el('a', { class: 'category-card', href: params('categorias', { grupo: group ? key : null, id: item.id }) },
+        categoryVisual(item), el('span', { class: 'category-name' }, item.nombre)))));
+  }
   tools.hidden = false;
   tools.replaceChildren(categoryHeading(group, category));
   if (!filtered.length) {
     results.append(note(group ? `Todavía no hay categorías de ${group.label.toLowerCase()} disponibles.` : 'Todavía no hay categorías disponibles.'));
     return;
   }
-  if (!category && !group) {
-    if (selected) results.append(note('La categoría seleccionada ya no está disponible.'));
+  if (!category && selected) {
+    results.append(note('La categoría seleccionada ya no está disponible.'));
     return;
   }
+  if (!category && !group) return;
   results.replaceChildren(note('Cargando productos…'));
   const { items: products } = await publicApi(url('/productos', { categoriaId: category?.id }), context.signal);
   if (!context.current()) return;
-  const ids = new Set(filtered.map(item => item.id));
+  const ids = new Set(category ? [category.id] : filtered.map(item => item.id));
   const displayed = products.filter(product => ids.has(product.categoriaId));
-  results.replaceChildren(
-    ...(group && category ? [el('h2', {}, category.nombre)] : []),
-    list(displayed, product => productTile(product, location.hash), 'Todavía no hay productos en esta selección.', 'cards'));
+  results.replaceChildren(list(displayed, product => productTile(product, location.hash),
+    'Todavía no hay productos en esta selección.', 'cards'));
 }
 
 export async function stores(context) {

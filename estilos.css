@@ -1318,14 +1318,13 @@ body:has(#config.is-current)    .nb[href="#config"] {
 @media (min-width: 1025px) {
   #inicio .home-grid {
     grid-template-columns: minmax(0, 1fr) clamp(260px, 28vw, 380px);
-    min-height: 520px;
     gap: 24px;
   }
 }
 @media (min-width: 601px) and (max-width: 1024px) {
   #inicio .home-grid { gap: 24px; }
 }
-#inicio .map-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+#inicio .map-col { display: grid; grid-template-columns: minmax(0, 1fr); align-self: start; gap: 12px; min-width: 0; }
 @media (min-width: 601px) {
   #inicio .map-col { grid-template-rows: auto minmax(0, 1fr); gap: 16px; }
 }
@@ -1411,6 +1410,7 @@ body:has(#config.is-current)    .nb[href="#config"] {
 @media (min-width: 601px) {
   #inicio .map-col { grid-template-rows: auto minmax(0, 1fr); gap: 16px; }
   #inicio .chips, #inicio .map-box { grid-area: 2 / 1; }
+  #inicio .chips .chip { width: min(72px, calc(20% - 6.4px)); }
 }
 @media (min-width: 601px) and (max-width: 1024px) {
   #inicio .home-header { gap: 10px; padding: 9px 10px; }
@@ -1485,27 +1485,24 @@ body:has(#config.is-current)    .nb[href="#config"] {
   background: var(--surface-soft);
   box-shadow: var(--shadow-card);
 }
-/* El catálogo conserva su desplazamiento y la burbuja ocupa su propia franja. */
-#inicio { overflow: hidden; gap: 0; padding-bottom: 0; }
-.home-content {
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  min-height: 0;
-  gap: 16px;
-  overflow: auto;
+/* La burbuja queda junto al contenido, fuera del mapa y de las tarjetas. */
+.home-market {
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(8px, 1.4vw, 16px);
 }
-.home-content > * { flex: none; }
-@media (min-width: 601px) { .home-content { gap: 24px; } }
-#inicio .map-box { width: 100%; }
+#inicio { --home-map-height: 170px; }
+#inicio .map-box { width: 100%; height: var(--home-map-height); min-height: 0; }
+@media (min-width: 601px) {
+  #inicio { --home-map-height: clamp(340px, 52dvh, 500px); }
+}
 @media (min-width: 1025px) {
-  #inicio .map-box { min-height: 320px; }
-}
-@media (min-width: 601px) and (max-width: 1024px) {
-  #inicio .map-box { min-height: 340px; }
+  #inicio .near { max-height: var(--home-map-height); overflow: hidden; }
+  #inicio .near-title { flex: none; }
+  #home-results { min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; }
 }
 @media (max-width: 600px) {
-  #inicio .map-box { height: 170px; }
   #inicio .home-hero { background-position: 61% center; }
 }
 
@@ -1597,10 +1594,9 @@ button:disabled { opacity: .65; cursor: wait; }
 .search-clear:hover { background: var(--surface-hover); }
 
 .assistant-dock {
-  display: flex;
-  flex: none;
-  justify-content: flex-end;
-  padding: 7px 1px 8px;
+  position: sticky;
+  bottom: 8px;
+  align-self: end;
 }
 .assistant-bubble {
   display: grid;
