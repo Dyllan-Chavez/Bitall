@@ -43,15 +43,15 @@
 <!-- ========== Login ========== -->
 <section class="panel public" id="login">
   <a class="back-link mobile-only" href="#landing"><img class="icon i-back" src="assets/icons/icon-back.svg" alt="" aria-hidden="true"> Volver</a>
-  <form class="auth-card" action="#inicio" method="get">
+  <form class="auth-card" id="form-login" action="#inicio" method="post">
     <a class="logo" href="#landing"><img class="logo-mark" src="assets/branding/logo-bitall.svg" alt="BITALL"></a>
     <div class="auth-row">
       <label for="login-nombre">Nombre</label>
-      <input id="login-nombre" name="nombre" autocomplete="username">
+      <input id="login-nombre" name="nombre" autocomplete="username" required>
     </div>
     <div class="auth-row">
       <label for="login-pass">Contraseña</label>
-      <input id="login-pass" name="pass" type="password" autocomplete="current-password">
+      <input id="login-pass" name="pass" type="password" autocomplete="current-password" required>
     </div>
     <button class="btn btn-wide" type="submit">Iniciar</button>
     <a class="link-soft" href="#registro">Crear cuenta</a>
@@ -61,19 +61,19 @@
 <!-- ========== Registro ========== -->
 <section class="panel public" id="registro">
   <a class="back-link mobile-only" href="#landing"><img class="icon i-back" src="assets/icons/icon-back.svg" alt="" aria-hidden="true"> Volver</a>
-  <form class="auth-card" action="#roles" method="get">
+  <form class="auth-card" id="form-registro" action="#roles" method="post">
     <a class="logo" href="#landing"><img class="logo-mark" src="assets/branding/logo-bitall.svg" alt="BITALL"></a>
     <div class="auth-row">
       <label for="reg-nombre">Nombre</label>
-      <input id="reg-nombre" name="nombre" autocomplete="name">
+      <input id="reg-nombre" name="nombre" autocomplete="name" required>
     </div>
     <div class="auth-row">
       <label for="reg-correo">Correo</label>
-      <input id="reg-correo" name="correo" type="email" autocomplete="email">
+      <input id="reg-correo" name="correo" type="email" autocomplete="email" required>
     </div>
     <div class="auth-row">
       <label for="reg-pass">Contraseña</label>
-      <input id="reg-pass" name="pass" type="password" autocomplete="new-password">
+      <input id="reg-pass" name="pass" type="password" autocomplete="new-password" required>
     </div>
     <button class="btn btn-wide" type="submit">Crear cuenta</button>
     <a class="link-soft" href="#login">Ya tengo cuenta</a>
@@ -971,9 +971,16 @@
 <div class="overlay overlay-pedido overlay-pedido-beto" role="status"><span class="toast">Pedido enviado a Don Beto</span></div>
 
 <script>
-  document.querySelector('#registro form').addEventListener('submit', (event) => {
-    event.preventDefault();
-    location.hash = event.currentTarget.getAttribute('action');
+  document.querySelectorAll('#form-login, #form-registro').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const destino = form.getAttribute('action') || '#inicio';
+      const nombre = form.querySelector('[name="nombre"]')?.value?.trim();
+      if (nombre) {
+        try { localStorage.setItem('bitall-demo-nombre', nombre); } catch (_) { /* demo local */ }
+      }
+      location.hash = destino;
+    });
   });
 </script>
 <script src="mapa.js" defer></script>
