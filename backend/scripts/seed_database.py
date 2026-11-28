@@ -254,8 +254,8 @@ class SeedError(Exception):
 
 
 @contextmanager
-def manifest_lock():
-    with MANIFEST.with_suffix(".lock").open("a+b") as lock:
+def manifest_lock(path=None):
+    with (path or MANIFEST.with_suffix(".lock")).open("a+b") as lock:
         lock.seek(0)
         try:
             if os.name == "nt":

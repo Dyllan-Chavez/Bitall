@@ -27,6 +27,7 @@ let position;
 let searchTimer;
 let homeRequest;
 let homeContext;
+let photoCredits;
 
 function params(target, data) {
   return url('#' + target, data);
@@ -34,6 +35,16 @@ function params(target, data) {
 
 function productLink(product, back) {
   return params('producto', { id: product.id, volver: back });
+}
+
+async function productPhotoCredit(item) {
+  if (item.imagenFuente) return item.imagenFuente;
+  if (!/^https:\/\/(?:upload|thumb)\.wikimedia\.org\//.test(item.imagenUrl || '')) return null;
+  photoCredits ??= fetch('/assets/images/product_photos.json')
+    .then(response => response.ok ? response.json() : {})
+    .then(photos => new Map(Object.values(photos).map(photo => [photo.url, photo.fuente])))
+    .catch(() => new Map());
+  return (await photoCredits).get(item.imagenUrl);
 }
 
 function storeLink(store) {
@@ -277,7 +288,12 @@ export async function product(context) {
   if (!id) throw new Error('Selecciona un producto del catálogo.');
   const item = await publicApi('/productos/' + idPath(id), context.signal);
   const store = await publicApi('/comercios/' + idPath(item.comercioId), context.signal);
+  const credit = await productPhotoCredit(item);
   if (!context.current()) return;
+  const source = typeof credit?.pagina === 'string' && credit.pagina.startsWith('https://commons.wikimedia.org/wiki/')
+    ? el('small', { class: 'product-photo-credit' }, 'Fotografía: ', el('a', {
+      href: credit.pagina, target: '_blank', rel: 'noopener noreferrer',
+    }, [credit.autor, credit.licencia].filter(Boolean).join(' · ') || 'Wikimedia Commons')) : null;
   const purchase = item.stock > 0 ? form([
     field('cantidad', 'Cantidad', { type: 'number', required: true, min: 1, max: Math.min(99, item.stock), step: 1, value: 1 }),
   ], 'Agregar al carrito', async data => {
@@ -285,7 +301,7 @@ export async function product(context) {
     toast('Producto agregado al carrito.');
   }) : el('p', {}, 'Agotado');
   host.replaceChildren(el('div', { class: 'detail-main' },
-    media('detail-img', item.imagenUrl, item.nombre),
+    el('div', { class: 'product-photo' }, media('detail-img', item.imagenUrl, item.nombre), source),
     el('div', { class: 'detail-info' },
       el('div', { class: 'detail-card' }, el('h2', {}, item.nombre), el('p', {}, item.descripcion),
         el('strong', { class: 'price' }, money(item.precio)),

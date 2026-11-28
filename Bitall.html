@@ -123,6 +123,7 @@
 
   <!-- ========== Inicio ========== -->
   <section class="panel view" id="inicio">
+    <div class="home-content">
     <!-- Encabezado exclusivo de Inicio. El resto de las vistas conserva su navegación. -->
     <header class="home-header" aria-label="Herramientas de inicio">
       <div class="home-search" role="search">
@@ -194,6 +195,12 @@
         <h2 class="near-title">Cerca de ti</h2>
         <div id="home-results" aria-live="polite"></div>
       </aside>
+    </div>
+    </div>
+    <div class="assistant-dock">
+      <button class="assistant-bubble" id="assistant-open" type="button" aria-label="Abrir asistente de BITALL" aria-haspopup="dialog" aria-controls="assistant-dialog">
+        <img src="assets/images/asistente.png" alt="">
+      </button>
     </div>
   </section>
 
@@ -286,6 +293,24 @@
 </dialog>
 
 <div class="overlay overlay-pedido" id="feedback" role="status" hidden><span class="toast"></span></div>
+<dialog class="assistant-dialog" id="assistant-dialog" aria-labelledby="assistant-title">
+  <header>
+    <h2 id="assistant-title">Asistente de BITALL</h2>
+    <button id="assistant-close" type="button" aria-label="Cerrar asistente">
+      <img class="icon i-close" src="assets/icons/icon-close.svg" alt="">
+    </button>
+  </header>
+  <div class="assistant-log" id="assistant-log" role="log" aria-label="Conversación" aria-live="polite">
+    <p class="assistant-reply">¡Hola! Soy el asistente de BITALL. Puedo guiarte paso a paso.</p>
+  </div>
+  <div class="assistant-suggestions" id="assistant-suggestions" role="group" aria-label="Preguntas sugeridas"></div>
+  <p class="assistant-feedback form-feedback" id="assistant-feedback" role="status" hidden></p>
+  <form class="assistant-form" id="assistant-form">
+    <label class="sr-only" for="assistant-question">Tu pregunta</label>
+    <input id="assistant-question" name="pregunta" type="text" maxlength="600" placeholder="Escribe tu pregunta…" required autofocus>
+    <button class="btn" type="submit">Enviar</button>
+  </form>
+</dialog>
 <script src="mapa.js" defer></script>
 <script type="module" src="js/app.js"></script>
 </body>

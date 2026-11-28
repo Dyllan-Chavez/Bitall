@@ -1,10 +1,11 @@
+import re
 from threading import Lock
 
 from firebase_admin import auth
 from flask import Blueprint, g, jsonify
 from google.cloud import firestore
 
-from config import database, firebase_app
+from config import ROOT, database, firebase_app
 from .accounts import PROFILE_FIELDS, STORE_FIELDS, store_fields
 from .catalog import category_id, product_category, store_view
 from .security import own_store, require_access, seller_allowed
@@ -42,6 +43,15 @@ def seller_write(transaction):
         raise ApiError("Tu cuenta no tiene autorización para vender.", 403, "sin_permiso")
 
 
+def product_image_url(value):
+    value = string(value, "imagen", 0, 1500)
+    if re.fullmatch(r"/assets/images/categorias/[a-z0-9-]+\.jpg", value):
+        if (ROOT / value.lstrip("/")).is_file():
+            return value
+        raise ApiError("La imagen del catálogo no existe.")
+    return url(value, "imagen")
+
+
 def product_fields(data, existing=None):
     validators = {
         "nombre": lambda value: name(value, "nombre del producto"),
@@ -50,7 +60,7 @@ def product_fields(data, existing=None):
         "stock": lambda value: number(value, "stock", 0, 1_000_000, integer=True),
         "categoriaId": doc_id,
         "comercioId": doc_id,
-        "imagenUrl": lambda value: url(value, "imagen"),
+        "imagenUrl": product_image_url,
         "disponible": lambda value: boolean(value, "disponibilidad"),
     }
     if existing is None:
@@ -67,6 +77,8 @@ def mutate_product(reference, data, create=False, seller=False):
             seller_write(transaction)
         previous = {} if create else read(reference, transaction, required=True)
         update = product_fields(data, None if create else previous)
+        if "imagenUrl" in update and update["imagenUrl"] != previous.get("imagenUrl") and previous.get("imagenFuente"):
+            update["imagenFuente"] = firestore.DELETE_FIELD
         store_id = update.get("comercioId", previous.get("comercioId"))
         if not store_id:
             raise ApiError("El producto requiere un comercio válido.", 409)

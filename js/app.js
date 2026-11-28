@@ -1,3 +1,4 @@
+import { bindAssistant, closeAssistant, resetAssistant } from './assistant.js';
 import { home, bindCatalog, categories, product, store, stores } from './catalog.js';
 import { admin, seller } from './management.js';
 import { bindSession, configureRegistration, loginNotice, ready, session } from './session.js';
@@ -53,11 +54,13 @@ function navigate(hash, replace = false) {
 
 function show(page) {
   if (active?.id !== page) {
+    if (active?.id === 'inicio') closeAssistant();
     $('home-profile-menu').open = false;
     active?.classList.remove('is-current');
     active = $(page);
     active.classList.add('is-current');
     active.scrollTop = 0;
+    if (page === 'inicio') active.querySelector('.home-content').scrollTop = 0;
     active.tabIndex = -1;
     active.focus({ preventScroll: true });
   }
@@ -127,6 +130,7 @@ function render() {
 
 active = document.querySelector('.panel.is-current');
 bindTheme();
+bindAssistant();
 bindCatalog();
 bindShopping();
 bindSession({
@@ -134,6 +138,7 @@ bindSession({
   navigate,
   clearRedirect() {
     nextPage = null;
+    resetAssistant();
     for (const [, host] of Object.values(views)) $(host).replaceChildren();
     $('chat-messages').replaceChildren();
     $('home-search-input').value = '';

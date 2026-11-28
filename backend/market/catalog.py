@@ -11,7 +11,7 @@ from .validation import ApiError, doc_id, string
 
 catalog = Blueprint("catalog", __name__)
 PUBLIC_STORE = "id nombre categoria descripcion ciudad direccion telefono calificacionPromedio"
-PUBLIC_PRODUCT = "id nombre comercioId categoriaId descripcion imagenUrl precio stock disponible"
+PUBLIC_PRODUCT = "id nombre comercioId categoriaId descripcion imagenUrl imagenFuente precio stock disponible"
 PUBLIC_CATEGORY = "id nombre descripcion icono orden activa grupo"
 
 
