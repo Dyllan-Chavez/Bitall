@@ -254,13 +254,14 @@ body:has(#inicio:target)    .nb[href="#inicio"] .icon,
 body:has(.view-cat:target)  .nb[href="#categorias"] .icon,
 body:has(#favoritos:target) .nb[href="#favoritos"] .icon,
 body:has(#pedidos:target)   .nb[href="#pedidos"] .icon,
-body:has(#usuarios:target)  .nb[href="#usuarios"] .icon,
+body:has(#mensajes:target)  .nb[href="#mensajes"] .icon,
 body:has(#config:target)    .nb[href="#config"] .icon {
   filter: brightness(0) invert(1);
 }
-/* En móvil, categorías y usuarios resaltan respectivamente Inicio y Config. */
+/* En móvil, categorías y mensajes resaltan respectivamente Inicio y Config. */
 @media (max-width: 600px) {
   body:has(.view-cat:target) .nb[href="#inicio"] .icon,
+  body:has(#mensajes:target) .nb[href="#config"] .icon,
   body:has(#usuarios:target) .nb[href="#config"] .icon {
     filter: brightness(0) invert(1);
   }
@@ -577,17 +578,18 @@ body:has(#inicio:target)    .nb[href="#inicio"],
 body:has(.view-cat:target)  .nb[href="#categorias"],
 body:has(#favoritos:target) .nb[href="#favoritos"],
 body:has(#pedidos:target)   .nb[href="#pedidos"],
-body:has(#usuarios:target)  .nb[href="#usuarios"],
+body:has(#mensajes:target)  .nb[href="#mensajes"],
 body:has(#config:target)    .nb[href="#config"] {
   --nb-bg: var(--nb-bg-on);
   --nb-color: var(--white);
   font-weight: 800;
 }
 
-/* Móvil: solo 4 pestañas; categorías → Inicio, usuarios → Config */
+/* Móvil: solo 4 pestañas; categorías → Inicio, mensajes/vendedores → Config */
 @media (max-width: 600px) {
   .nb-extra { display: none; }
   body:has(.view-cat:target) .nb[href="#inicio"],
+  body:has(#mensajes:target) .nb[href="#config"],
   body:has(#usuarios:target) .nb[href="#config"] {
     --nb-color: var(--white);
     font-weight: 800;
@@ -1076,6 +1078,7 @@ body:has(#config:target)    .nb[href="#config"] {
   padding: 0;
   list-style: none;
 }
+label.row-card { cursor: pointer; }
 .row-card {
   display: flex;
   align-items: center;
@@ -1604,7 +1607,7 @@ body:has(#config:target)    .nb[href="#config"] {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   margin-top: 10px; padding: 9px 16px; min-height: 39px; border: 0; cursor: pointer; font-family: inherit;
   border: 0; cursor: pointer; font: inherit; border-radius: 13px; background: var(--orange); color: var(--brown-dark);
-  font-size: .88rem; font-weight: 800;
+  font-size: .88rem; font-weight: 800; text-decoration: none;
   transition: transform .2s ease-in-out, background-color .2s ease-in-out;
 }
 #inicio .home-hero-button img { width: 18px; height: 18px; }
